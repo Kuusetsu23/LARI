@@ -9,12 +9,11 @@ Aplikasi dibangun menggunakan **Node.js (Express API)** + **Leaflet.js**.
 
 ### **1. Visualisasi Peta Evakuasi**
 
-* Menampilkan **titik survei** (save point)
+* Menampilkan **rute evakuasi**
 * Menampilkan **shelter evakuasi**
 * Popup berisi:
 
   * Nama lokasi/jalan
-  * Foto lokasi (Google Drive)
   * Tombol **Arahkan ke titik ini**
 
 ### **2. Navigasi Rute Otomatis**
@@ -24,7 +23,6 @@ Aplikasi dibangun menggunakan **Node.js (Express API)** + **Leaflet.js**.
 * Tombol rute cepat:
 
   * **Cari Shelter Terdekat**
-  * **Cari Save Point Terdekat**
 
 ### **3. Backend API Lengkap**
 
@@ -61,9 +59,6 @@ Aplikasi dibangun menggunakan **Node.js (Express API)** + **Leaflet.js**.
 LARI/
 │── public/
 │   ├── images/
-│   │   ├── shelter-icon.png
-│   │   ├── survey-point.png
-│   │   ├── user-location.png
 │   ├── admin-dashboard.html
 │   ├── index.html
 │   ├── login.html
@@ -86,7 +81,7 @@ LARI/
 ## **1. Clone Repository**
 
 ```bash
-git clone https://github.com/<username>/LARI.git
+git clone https://github.com/Kuusetsu23/LARI
 cd LARI
 ```
 
