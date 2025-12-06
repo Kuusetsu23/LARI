@@ -196,51 +196,8 @@ POST   /api/titik-survei
 PUT    /api/titik-survei/:id
 DELETE /api/titik-survei/:id
 ```
-
----
-
-# **Format Foto Google Drive**
-
-File Google Drive harus menggunakan format:
-
-```
-https://drive.google.com/uc?export=view&id=FILE_ID
-```
-
-Jika URL asli masih seperti:
-
-```
-https://drive.google.com/open?id=FILE_ID
-```
-
-Aplikasi akan **otomatis mengonversi** ke format direct image.
-
----
-
-# **Screenshot Aplikasi**
-
-Tambahkan screenshot sesuai kebutuhan.
-
 ---
 
 # **Lisensi**
 
 Proyek ini dibuat untuk kebutuhan akademik dan penelitian internal.
-
----
-
-# **Kontributor**
-
-**Muh. Fiqhi**
-Teknik Informatika – Universitas Tadulako
-
----
-
-Jika kamu ingin, saya bisa tambahkan:
-
-* Badge status build
-* Preview GIF animasi rute
-* Daftar perubahan (CHANGELOG)
-* Roadmap fitur
-
-Cukup bilang saja.
