@@ -1,0 +1,83 @@
+/* ==========================================
+   STYLE GLOBAL
+========================================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Segoe UI", sans-serif;
+    background: #f7f8fc;
+}
+
+#map {
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+}
+
+/* ==========================================
+   PANEL ATAS (TOMBOL UTAMA)
+========================================== */
+.top-panel {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    backdrop-filter: blur(4px);
+}
+
+.top-panel button {
+    padding: 8px 16px;
+    background: #0078ff;
+    color: white;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.top-panel button:hover {
+    background: #005fcc;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+@media (max-width: 768px) {
+    .top-panel {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 14px;
+    }
+
+    .top-panel button {
+        width: 180px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   LEAFLET ROUTING MACHINE STYLE FIX
+========================================== */
+.leaflet-routing-container {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.leaflet-routing-alt table {
+    font-size: 12px !important;
+}
+

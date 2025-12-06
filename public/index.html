@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LARI - Lokasi Aman & Rute Evakuasi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --blue-900: #0b153f;
+      --blue-800: #153462;
+      --blue-700: #1b2f6d;
+      --blue-600: #243d86;
+      --blue-100: #f5f7fb;
+      --yellow:  #f7c948;
+      --text-main: #1f2933;
+      --text-soft: #6b7280;
+      --radius-card: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background-color: var(--blue-100);
+      color: var(--text-main);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--blue-800);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-900);
+    }
+
+    .brand span {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: #e5e7ff;
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--yellow);
+      border-radius: 999px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background-image: linear-gradient(
+        120deg,
+        var(--blue-900) 0%,
+        var(--blue-700) 50%,
+        var(--blue-600) 100%
+      );
+      color: #ffffff;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 110px 24px 130px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .hero-text {
+      max-width: 720px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      margin-top: 10px;
+      color: var(--yellow);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #dde3ff;
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--yellow);
+      color: var(--blue-900);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.4);
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      border: 1px solid rgba(226, 232, 255, 0.8);
+      color: #e5e7ff;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 13px 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+    }
+
+    .arrow-icon {
+      display: inline-block;
+      transform: translateX(0);
+      transition: transform 0.15s ease-out;
+    }
+
+    .btn-primary:hover .arrow-icon,
+    .btn-outline:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    .hero-features {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 840px;
+    }
+
+    .feature-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background-color: rgba(15, 23, 42, 0.75);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+    }
+
+    .feature-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-900);
+    }
+
+    .feature-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    .feature-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      color: #cbd2ff;
+      margin: 0;
+    }
+
+    /* ================= SECTION WRAPPER ================= */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--blue-800);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px auto;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    /* ================= INFO / DATA SOURCES ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background-color: var(--yellow);
+      color: var(--blue-900);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .info-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+    }
+
+    .info-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--blue-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+    }
+
+    .info-icon-wrap svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .info-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .info-source {
+      font-size: 12px;
+      font-weight: 500;
+      color: #f59e0b;
+    }
+
+    .info-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    /* ================= ABOUT APPLICATION ================= */
+    .about-text {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-soft);
+      max-width: 720px;
+      margin: 0 auto 40px auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .about-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--blue-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+    }
+
+    .about-icon-wrap svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .about-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .about-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      background-color: var(--blue-800);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* ================= GUIDE / STEPS ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 46px;
+    }
+
+    .step-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-number {
+      font-size: 26px;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .step-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--blue-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+    }
+
+    .step-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    .step-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .cta-panel {
+      margin-top: 10px;
+      border-radius: 22px;
+      background-color: var(--blue-800);
+      color: #ffffff;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .cta-panel h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .cta-panel p {
+      font-size: 14px;
+      margin-bottom: 22px;
+      color: #e5e7ff;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background-color: var(--blue-900);
+      color: #e5e7ff;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 26px 24px;
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 1.5fr;
+      gap: 32px;
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo .brand-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    .footer-logo strong {
+      font-size: 14px;
+    }
+
+    .footer-logo span {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .footer-brand p {
+      color: #cbd2ff;
+      line-height: 1.7;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .footer-social a {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7ff;
+      font-size: 13px;
+    }
+
+    .footer-column h4 {
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #cbd2ff;
+    }
+
+    .footer-column li a {
+      color: inherit;
+      font-size: 13px;
+    }
+
+    .footer-contact {
+      display: grid;
+      gap: 6px;
+      color: #cbd2ff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .footer-contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(148, 163, 255, 0.35);
+      text-align: center;
+      padding: 10px 24px 16px 24px;
+      font-size: 11px;
+      color: #9ca3ff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-inner {
+        padding-top: 80px;
+        padding-bottom: 90px;
+      }
+      .hero-title {
+        font-size: 36px;
+      }
+      .hero-features {
+        grid-template-columns: 1fr;
+        max-width: none;
+      }
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .hero-inner {
+        padding: 64px 18px 80px 18px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .info-grid,
+      .about-grid,
+      .stats-row,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">
+          <!-- Lucide map-pin style -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          LARI
+          <span>Lokasi Aman &amp; Rute Evakuasi</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="https://sikepal.palukota.go.id/#projects" target="_blank"
+          >Data &amp; Informasi</a
+        >
+        <a href="https://sikepal.palukota.go.id/#contact" target="_blank"
+          >Kontak</a
+        >
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Aplikasi WebGIS Jalur Evakuasi Tsunami Kota Palu
+        </h1>
+        <p class="hero-subtitle">
+          Temukan rute tercepat menuju titik aman.
+        </p>
+        <p class="hero-desc">
+          Sistem informasi geografis berbasis web yang dirancang untuk
+          membantu masyarakat Kota Palu menemukan jalur evakuasi terdekat dan
+          teraman saat terjadi tsunami. Dilengkapi dengan teknologi GPS
+          real-time dan data zona aman terkini.
+        </p>
+
+        <div class="hero-actions">
+          <a href="peta.html" class="btn-primary">
+            Buka Peta Evakuasi
+            <span class="arrow-icon">→</span>
+          </a>
+          <a href="#about" class="btn-outline">
+            Pelajari Lebih Lanjut
+            <span class="arrow-icon">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-features">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <!-- link-2 icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                d="M9 15 7.5 16.5A3.5 3.5 0 0 1 2 12a3.5 3.5 0 0 1 5.5-2.7"
+              />
+              <path
+                d="M15 9 16.5 7.5A3.5 3.5 0 0 1 22 12a3.5 3.5 0 0 1-5.5 2.7"
+              />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+          </div>
+          <div>
+            <h4>Real-time Route</h4>
+            <p>Rute tercepat &amp; terupdate</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <!-- map-pin -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h4>Safe Zones</h4>
+            <p>Titik kumpul aman terverifikasi</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <!-- alert-triangle -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M10.3 3.4 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.4a2 2 0 0 0-3.4 0Z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <circle cx="12" cy="17" r="1" />
+            </svg>
+          </div>
+          <div>
+            <h4>Disaster Awareness</h4>
+            <p>Informasi kesiapsiagaan bencana</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: DATA & INFO -->
+  <section class="section">
+    <div style="text-align: center; margin-bottom: 10px">
+      <span class="badge">Selamat Datang Rekan!</span>
+    </div>
+    <h2 class="section-title">Prepare Today, Stay Safe Tomorrow</h2>
+    <p class="section-subtitle">
+      Kesiapsiagaan adalah kunci keselamatan. LARI hadir untuk membantu
+      masyarakat Kota Palu mempersiapkan diri menghadapi potensi bencana
+      tsunami dengan informasi jalur evakuasi yang akurat dan mudah diakses.
+    </p>
+
+    <div class="info-grid">
+      <a
+        class="info-card"
+        href="https://gis.bnpb.go.id/"
+        target="_blank"
+        rel="noopener"
+      >
+        <div class="info-icon-wrap">
+          <!-- database -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <ellipse cx="12" cy="5" rx="7" ry="3" />
+            <path d="M5 5v14a7 3 0 0 0 14 0V5" />
+          </svg>
+        </div>
+        <div>
+          <h4>Data Bencana Indonesia</h4>
+          <div class="info-source">BNPB</div>
+          <p class="info-desc">
+            Informasi resmi kebencanaan nasional.
+          </p>
+        </div>
+      </a>
+
+      <a
+        class="info-card"
+        href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=c6ebf230a35a4f63a6437cfd7361b8ef"
+        target="_blank"
+        rel="noopener"
+      >
+        <div class="info-icon-wrap">
+          <!-- map -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 18 3 20V6l6-2 6 2 6-2v14l-6 2Z" />
+            <path d="M9 4v14" />
+            <path d="M15 6v14" />
+          </svg>
+        </div>
+        <div>
+          <h4>Geoportal Palu</h4>
+          <div class="info-source">Pemerintah Kota Palu</div>
+          <p class="info-desc">
+            Data spasial dan peta tematik Kota Palu.
+          </p>
+        </div>
+      </a>
+
+      <a
+        class="info-card"
+        href="https://vsi.esdm.go.id/portalmbg/"
+        target="_blank"
+        rel="noopener"
+      >
+        <div class="info-icon-wrap">
+          <!-- mountain -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="m8 3 4 7 4-7 6 11-4 7H2l6-11Z" />
+          </svg>
+        </div>
+        <div>
+          <h4>ESDM Gunung &amp; Gempa</h4>
+          <div class="info-source">Kementerian ESDM</div>
+          <p class="info-desc">
+            Monitoring gunung berapi dan aktivitas seismik.
+          </p>
+        </div>
+      </a>
+
+      <a
+        class="info-card"
+        href="https://www.bmkg.go.id/"
+        target="_blank"
+        rel="noopener"
+      >
+        <div class="info-icon-wrap">
+          <!-- cloud-drizzle -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path
+              d="M8 19H6a4 4 0 0 1 0-8 5 5 0 0 1 9.5-1.5A4.5 4.5 0 0 1 18 19h-2"
+            />
+            <path d="M8 21v1" />
+            <path d="M12 21v1" />
+            <path d="M16 21v1" />
+          </svg>
+        </div>
+        <div>
+          <h4>Weather &amp; Tsunami Warning</h4>
+          <div class="info-source">BMKG</div>
+          <p class="info-desc">
+            Peringatan dini cuaca dan tsunami.
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION: ABOUT APPLICATION -->
+  <section id="about" class="section">
+    <h2 class="section-title">About the Application</h2>
+    <p class="about-text">
+      WebGIS yang dirancang untuk mendukung kesiapsiagaan tsunami di Kota Palu.
+      Mengintegrasikan data spasial, algoritma pencarian rute, dan teknologi
+      GPS untuk memberikan solusi evakuasi yang cepat dan aman.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon-wrap">
+          <!-- crosshair -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v4" />
+            <path d="M12 18v4" />
+            <path d="M2 12h4" />
+            <path d="M18 12h4" />
+            <circle cx="12" cy="12" r="8" />
+          </svg>
+        </div>
+        <h4>Live GPS Tracking</h4>
+        <p>
+          Sistem pelacakan lokasi real-time untuk menentukan posisi Anda saat
+          ini dan menghitung jarak ke zona aman terdekat dengan akurat.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon-wrap">
+          <!-- map-pin (again) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.5" />
+          </svg>
+        </div>
+        <h4>Closest Safe Zone Detection</h4>
+        <p>
+          Identifikasi otomatis titik kumpul aman terdekat berdasarkan lokasi
+          Anda saat ini dengan mempertimbangkan elevasi dan jarak tempuh.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon-wrap">
+          <!-- navigation -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polygon points="3 11 21 3 13 21 11 13 3 11" />
+          </svg>
+        </div>
+        <h4>Multi-Route Optimizer</h4>
+        <p>
+          Algoritma pencarian rute terpendek dan teraman menggunakan metode
+          Dijkstra, memberikan alternatif jalur evakuasi yang optimal.
+        </p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <strong>50+</strong>
+        <span>Titik Kumpul Aman</span>
+      </div>
+      <div class="stat-card">
+        <strong>200+</strong>
+        <span>Jalur Evakuasi</span>
+      </div>
+      <div class="stat-card">
+        <strong>24/7</strong>
+        <span>Akses Real-time</span>
+      </div>
+      <div class="stat-card">
+        <strong>100%</strong>
+        <span>Data Terverifikasi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: GUIDE -->
+  <section class="section">
+    <h2 class="section-title">Panduan Penggunaan</h2>
+    <p class="section-subtitle">
+      Ikuti langkah-langkah sederhana berikut untuk menggunakan sistem
+      evakuasi tsunami LARI.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon-wrap">
+          <!-- search -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="6" />
+            <path d="m16 16 4 4" />
+          </svg>
+        </div>
+        <h4>Cari Lokasi Anda</h4>
+        <p>
+          Aktifkan GPS atau masukkan alamat Anda di Kota Palu untuk memulai
+          pencarian jalur evakuasi.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon-wrap">
+          <!-- map-pin -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.5" />
+          </svg>
+        </div>
+        <h4>Pilih Zona Aman Terdekat</h4>
+        <p>
+          Sistem akan menampilkan daftar titik kumpul aman terdekat dengan
+          estimasi jarak dan waktu tempuh.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon-wrap">
+          <!-- route -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M7 8h10a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8Z" />
+            <circle cx="7" cy="8" r="2" />
+            <circle cx="17" cy="16" r="2" />
+          </svg>
+        </div>
+        <h4>Ikuti Jalur Evakuasi</h4>
+        <p>
+          Pilih rute evakuasi terpendek atau teraman, lalu ikuti panduan
+          navigasi step-by-step.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <div class="step-icon-wrap">
+          <!-- check-circle -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+          </svg>
+        </div>
+        <h4>Tiba di Titik Kumpul Aman</h4>
+        <p>
+          Sampai di zona aman yang telah ditentukan dan ikuti instruksi dari
+          petugas di lokasi.
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-panel">
+      <h3>Siap Menggunakan LARI?</h3>
+      <p>
+        Jangan tunggu sampai bencana terjadi. Pelajari jalur evakuasi Anda
+        sekarang dan persiapkan keluarga Anda untuk situasi darurat.
+      </p>
+      <a href="peta.html" class="btn-primary">
+        Mulai Sekarang
+        <span class="arrow-icon">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <strong>LARI</strong>
+            <span>Lokasi Aman &amp; Rute Evakuasi</span>
+          </div>
+        </div>
+        <p>
+          WebGIS Evakuasi Bencana Tsunami untuk Kota Palu, Sulawesi Tengah.
+          Membantu masyarakat menemukan jalur evakuasi teraman dan tercepat
+          menuju zona aman.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <!-- instagram -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17" cy="7" r="1" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Website Pemkot">
+            <!-- external-link -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M5 7v11h11" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Link Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li>
+            <a href="https://sikepal.palukota.go.id/#projects" target="_blank"
+              >Dokumentasi</a
+            >
+          </li>
+          <li>
+            <a href="https://sikepal.palukota.go.id/#contact" target="_blank"
+              >Hubungi Kami</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Kontak</h4>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <!-- mail -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>bpbd@palukota.go.id</span>
+          </div>
+          <div class="footer-contact-item">
+            <!-- phone -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                d="M5 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2.1 2 18 18 0 0 1-8-3.1A18 18 0 0 1 3 6.1 2 2 0 0 1 5 4Z"
+              />
+            </svg>
+            <span>(0451) 421234</span>
+          </div>
+          <div class="footer-contact-item">
+            <!-- map-pin -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+            <span>
+              BPBD Kota Palu, Jl. Balaikota No. 1, Palu, Sulawesi Tengah
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 LARI – WebGIS Evakuasi Bencana. All rights reserved. Dikembangkan
+      untuk mendukung kesiapsiagaan bencana Kota Palu.
+    </div>
+  </footer>
+</body>
+</html>

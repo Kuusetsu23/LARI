@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dasbor Admin - LARI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header"><h1>Manajemen Data Shelter</h1><button id="logout-btn">Logout</button></div>
+        <button class="action-btn btn-add" id="add-shelter-btn">+ Tambah Shelter Baru</button>
+        <table class="shelter-table">
+            <thead><tr><th>Nama Shelter</th><th>Alamat</th><th>Kapasitas</th><th>Aksi</th></tr></thead>
+            <tbody id="shelter-table-body"></tbody>
+        </table>
+
+        <div class="dashboard-header" style="margin-top: 40px;"><h1>Manajemen Data Titik Survei</h1></div>
+        <button class="action-btn btn-add" id="add-point-btn">+ Tambah Titik Baru</button>
+        <table class="shelter-table">
+            <thead><tr><th>Nama Tempat</th><th>Latitude</th><th>Longitude</th><th>Aksi</th></tr></thead>
+            <tbody id="survey-table-body"></tbody>
+        </table>
+    </div>
+    
+    <div id="data-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title"></h2>
+            <form id="data-form">
+                <input type="hidden" id="edit-id">
+                <input type="hidden" id="edit-type">
+                <div class="form-group" id="group-name"><label for="name">Nama Shelter</label><input type="text" id="name"></div>
+                <div class="form-group" id="group-placename"><label for="placename">Nama Tempat</label><input type="text" id="placename"></div>
+                <div class="form-group" id="group-address"><label for="address">Alamat</label><input type="text" id="address"></div>
+                <div class="form-group" id="group-capacity"><label for="capacity">Kapasitas</label><input type="number" id="capacity"></div>
+                <div class="form-group" id="group-latitude"><label for="latitude">Latitude</label><input type="text" id="latitude"></div>
+                <div class="form-group" id="group-longitude"><label for="longitude">Longitude</label><input type="text" id="longitude"></div>
+                <button type="submit" class="action-btn btn-add">Simpan</button>
+            </form>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
